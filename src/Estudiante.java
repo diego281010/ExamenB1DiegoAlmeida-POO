@@ -13,10 +13,14 @@ public class Estudiante extends Persona{
     }
 
     public void setEdad(int edad) {
-        if (edad <= 15 || edad >= 35) {
-            throw new IllegalArgumentException("Error: edad invalida.");
+        try {
+            if (edad <= 15 || edad >= 35) {
+                throw new IllegalArgumentException("Error: edad invalida.");
+            }
+            this.edad = edad;
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
         }
-        this.edad = edad;
     }
 
     @Override

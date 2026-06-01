@@ -12,11 +12,14 @@ public class Curso implements Crud{
 
     @Override
     public void registrarNota(String correo, double nota) {
-        if (nota < 0 || nota > 20) {
-            System.out.println("Error: nota invalida (fuera de rango).");
-            return;
+        try {
+            if (nota < 0 || nota > 20) {
+                throw new IllegalArgumentException("Error: nota invalida (fuera de rango).");
+            }
+            calificaciones.put(correo, nota);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
         }
-        calificaciones.put(correo, nota);
     }
 
     @Override
@@ -45,10 +48,12 @@ public class Curso implements Crud{
     @Override
     public double promedioCurso() {
         double suma = 0;
+        double promedio = 0;
         for(Map.Entry<String, Double> calificacion : calificaciones.entrySet()) {
             suma += calificacion.getValue();
+            promedio = suma / calificaciones.size();
         }
-        return suma;
+        return promedio;
     }
 
     @Override

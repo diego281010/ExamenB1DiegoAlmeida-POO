@@ -17,11 +17,15 @@ public abstract class Persona {
     }
 
     public void setCorreo(String correo) {
-        if (!correo.contains("@") && !(correo.contains(".com") || correo.contains(".edu"))) {
-            System.out.println("Error: correo invalido.");
-            return;
+        try{
+            if (!correo.contains("@") && !(correo.contains(".com") || correo.contains(".edu"))) {
+                throw new IllegalArgumentException("Error: correo invalido.");
+            }
+            this.correo = correo;
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
         }
-        this.correo = correo;
     }
 
     @Override
